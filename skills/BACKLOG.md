@@ -1,0 +1,122 @@
+# Master Backlog — SaaS Analytics Platform v2
+
+## Core launch backlog
+
+- [ ] **ARCH-001** — Finalize canonical event contract — `plan` — `Analytics Architect` — deps: GOV-001
+- [ ] **ARCH-002** — Finalize identity and anonymous-to-known merge — `plan` — `Analytics Architect` — deps: ARCH-001
+- [ ] **ARCH-003** — Finalize UTM and attribution contract — `plan` — `Analytics Architect` — deps: ARCH-001
+- [ ] **ARCH-004** — Finalize privacy and sensitive-data boundaries — `plan` — `Analytics Architect` — deps: ARCH-001
+- [ ] **ARCH-005** — Define environment isolation strategy — `plan` — `Analytics Architect` — deps: ARCH-001
+- [ ] **ARCH-006** — Create canonical event catalog — `standard` — `Analytics Architect` — deps: ARCH-001
+- [ ] **ARCH-007** — Define revenue source-of-truth and reconciliation rules — `plan` — `Analytics Architect` — deps: ARCH-002
+- [ ] **ARCH-008** — Define analytics naming lint rules — `standard` — `Analytics Architect` — deps: ARCH-006
+- [ ] **ARCH-009** — Create product onboarding analytics-spec template — `standard` — `Analytics Architect` — deps: ARCH-006
+- [ ] **ARCH-010** — Review architecture package and create ADR baseline — `standard` — `Analytics Architect` — deps: ARCH-001, ARCH-007
+- [ ] **CRE-001** — Define creator-platform analytics spec — `standard` — `Tracking Engineer` — deps: INFRA-013, ARCH-004
+- [ ] **CRE-002** — Implement landing attribution — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-003** — Implement signup/onboarding — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-004** — Implement creator/profile view — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-005** — Implement content view — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-006** — Implement follow creator — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-007** — Implement checkout started — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-008** — Implement subscription_started server event — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **CRE-011** — Implement content_unlock internal event — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **CRE-012** — Implement safe GA4 mappings — `standard` — `Tracking Engineer` — deps: CRE-011, CRE-017
+- [ ] **CRE-013** — Implement safe PostHog mappings — `standard` — `Tracking Engineer` — deps: CRE-012
+- [ ] **CRE-014** — Implement ad-network mapping review — `standard` — `Tracking Engineer` — deps: CRE-012
+- [ ] **CRE-015** — Add creator analytics tests — `standard` — `Tracking Engineer` — deps: CRE-012, CRE-013, CRE-014
+- [ ] **CRE-016** — Run creator staging QA — `standard` — `Analytics QA` — deps: CRE-015
+- [ ] **CRE-017** — Run creator privacy/compliance QA — `standard` — `Analytics QA` — deps: CRE-016
+- [ ] **CRE-018** — Create creator funnel/retention dashboard — `standard` — `Product Analyst` — deps: CRE-017
+- [ ] **CRE-019** — Creator production release + verification — `standard` — `Release Engineer` — deps: CRE-018
+- [ ] **DASH-001** — Executive SaaS portfolio dashboard — `standard` — `Product Analyst` — deps: DATA-010
+- [ ] **DASH-003** — Ecommerce operating dashboard — `standard` — `Product Analyst` — deps: ECOM-022, DATA-008
+- [ ] **DASH-004** — Jobs product dashboard — `standard` — `Product Analyst` — deps: JOBS-018, DATA-010
+- [ ] **DASH-005** — Creator platform dashboard — `standard` — `Product Analyst` — deps: CRE-019, DATA-010
+- [ ] **DATA-001** — Create BigQuery dataset strategy — `standard` — `Data Engineer` — deps: ARCH-007
+- [ ] **DATA-002** — Create raw event ingestion schema — `standard` — `Data Engineer` — deps: INFRA-012, ARCH-001
+- [ ] **DATA-003** — Create product dimension — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **DATA-004** — Create user/customer dimensions — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **DATA-005** — Create order/subscription fact models — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **DATA-006** — Create attribution fact model — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **DATA-007** — Create event quality tests — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **DATA-008** — Create revenue reconciliation models — `standard` — `Data Engineer` — deps: DATA-005
+- [ ] **DATA-009** — Create CAC source model — `standard` — `Data Engineer` — deps: DATA-006, DATA-008
+- [ ] **DATA-010** — Create LTV model v1 — `standard` — `Data Engineer` — deps: DATA-006, DATA-008
+- [ ] **DATA-011** — Create warehouse monitoring — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **ECOM-001** — Define ecommerce analytics spec — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-002** — Implement page_view and landing attribution — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-003** — Implement view_item — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-004** — Implement add_to_cart — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-006** — Implement begin_checkout — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-007** — Implement payment_success server event — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **ECOM-008** — Implement purchase mapping to GA4 — `standard` — `Tracking Engineer` — deps: ECOM-007
+- [ ] **ECOM-009** — Implement purchase mapping to PostHog — `standard` — `Tracking Engineer` — deps: ECOM-007
+- [ ] **ECOM-010** — Implement Meta ecommerce conversions — `standard` — `Tracking Engineer` — deps: ECOM-007
+- [ ] **ECOM-011** — Implement TikTok ecommerce conversions — `standard` — `Tracking Engineer` — deps: ECOM-007
+- [ ] **ECOM-012** — Persist attribution on order — `standard` — `Tracking Engineer` — deps: ECOM-007, ARCH-003
+- [ ] **ECOM-014** — Add ecommerce analytics unit tests — `standard` — `Tracking Engineer` — deps: ECOM-008, ECOM-009, ECOM-012
+- [ ] **ECOM-015** — Add ecommerce analytics integration tests — `standard` — `Tracking Engineer` — deps: ECOM-008, ECOM-009, ECOM-012
+- [ ] **ECOM-016** — Run ecommerce staging event QA — `standard` — `Analytics QA` — deps: ECOM-014, ECOM-015
+- [ ] **ECOM-017** — Run ecommerce privacy QA — `standard` — `Analytics QA` — deps: ECOM-014, ECOM-015
+- [ ] **ECOM-018** — Create ecommerce funnel in PostHog — `standard` — `Product Analyst` — deps: ECOM-016, ECOM-017
+- [ ] **ECOM-019** — Create ecommerce acquisition dashboard in GA4 — `standard` — `Product Analyst` — deps: ECOM-016, ECOM-017
+- [ ] **ECOM-020** — Create ecommerce revenue reconciliation query — `standard` — `Data Engineer` — deps: ECOM-016, ECOM-017
+- [ ] **ECOM-021** — Ecommerce production deploy — `standard` — `Release Engineer` — deps: ECOM-018, ECOM-019, ECOM-020
+- [ ] **ECOM-022** — Ecommerce post-deploy verification — `standard` — `Analytics QA` — deps: ECOM-021
+- [ ] **FACT-001** — Define new-SaaS intake form — `standard` — `Analytics Architect` — deps: ARCH-009
+- [ ] **FACT-002** — Define Task Factory generation template — `standard` — `Analytics Architect` — deps: FACT-001
+- [ ] **FACT-003** — Implement task dependency generator — `standard` — `Analytics Architect` — deps: FACT-002
+- [ ] **FACT-004** — Create new-SaaS analytics-spec template — `standard` — `Analytics Architect` — deps: FACT-001
+- [ ] **FACT-005** — Create new-SaaS QA checklist template — `standard` — `Analytics Architect` — deps: FACT-002
+- [ ] **GOV-001** — Approve platform scope and product registry — `plan` — `Analytics Architect` — deps: none
+- [ ] **GOV-002** — Approve definition of done for analytics tasks — `plan` — `Analytics Architect` — deps: GOV-001
+- [ ] **INFRA-001** — Create GA4 organization/property strategy — `standard` — `Tracking Engineer` — deps: ARCH-005
+- [ ] **INFRA-002** — Create/verify GA4 web data streams — `standard` — `Tracking Engineer` — deps: INFRA-001
+- [ ] **INFRA-004** — Configure PostHog organization and projects strategy — `standard` — `Tracking Engineer` — deps: ARCH-005
+- [ ] **INFRA-005** — Configure PostHog environments and ingestion keys — `standard` — `Tracking Engineer` — deps: INFRA-004
+- [ ] **INFRA-009** — Create analytics environment variables/secrets matrix — `standard` — `Tracking Engineer` — deps: ARCH-005
+- [ ] **INFRA-010** — Add analytics config validation — `standard` — `Tracking Engineer` — deps: INFRA-009
+- [ ] **INFRA-011** — Create shared tracking SDK/module — `standard` — `Tracking Engineer` — deps: ARCH-001, ARCH-008
+- [ ] **INFRA-012** — Create server-side conversion/event module — `standard` — `Tracking Engineer` — deps: ARCH-001, ARCH-007
+- [ ] **INFRA-013** — Create consent/privacy enforcement layer — `standard` — `Tracking Engineer` — deps: ARCH-004
+- [ ] **INFRA-014** — Staging observability smoke harness — `standard` — `Tracking Engineer` — deps: INFRA-011, INFRA-012
+- [ ] **JOBS-001** — Define jobs analytics spec — `standard` — `Tracking Engineer` — deps: ECOM-022
+- [ ] **JOBS-002** — Implement landing attribution — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **JOBS-003** — Implement sign_up and onboarding — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-004** — Implement search_jobs — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-005** — Implement view_job — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-006** — Implement save_job — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-007** — Implement apply_job — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-008** — Implement subscription checkout — `standard` — `Tracking Engineer` — deps: JOBS-002
+- [ ] **JOBS-009** — Implement subscription_started — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **JOBS-012** — Map jobs conversions to GA4 — `standard` — `Tracking Engineer` — deps: JOBS-009, JOBS-013
+- [ ] **JOBS-013** — Map jobs behavior to PostHog — `standard` — `Tracking Engineer` — deps: JOBS-009
+- [ ] **JOBS-014** — Add jobs tests — `standard` — `Tracking Engineer` — deps: JOBS-012, JOBS-013
+- [ ] **JOBS-015** — Run jobs staging QA — `standard` — `Analytics QA` — deps: JOBS-014
+- [ ] **JOBS-016** — Create jobs funnel dashboard — `standard` — `Product Analyst` — deps: JOBS-015
+- [ ] **JOBS-017** — Jobs production deploy — `standard` — `Release Engineer` — deps: JOBS-016
+- [ ] **JOBS-018** — Jobs post-deploy verification — `standard` — `Analytics QA` — deps: JOBS-017
+
+## Post-launch / optional hardening
+
+- [ ] **ARCH-011** — Define observability and alerting standards — `plan` — `Analytics Architect` — deps: ARCH-006
+- [ ] **ARCH-012** — Define analytics rollback standard — `plan` — `Analytics Architect` — deps: ARCH-005
+- [ ] **CRE-009** — Implement subscription_renewed — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **CRE-010** — Implement subscription_cancelled — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **DASH-002** — Paid media acquisition dashboard — `standard` — `Product Analyst` — deps: DATA-009
+- [ ] **DASH-006** — Analytics health dashboard — `standard` — `Product Analyst` — deps: DATA-011
+- [ ] **DATA-012** — Create analytics data dictionary — `standard` — `Data Engineer` — deps: DATA-002
+- [ ] **ECOM-005** — Implement remove_from_cart — `standard` — `Tracking Engineer` — deps: INFRA-011
+- [ ] **ECOM-013** — Implement refund analytics — `standard` — `Tracking Engineer` — deps: ECOM-007
+- [ ] **FACT-006** — Pilot Task Factory with a mock SaaS — `standard` — `Analytics Architect` — deps: FACT-003, FACT-004, FACT-005
+- [ ] **INFRA-003** — Configure GA4 custom dimensions and event settings — `standard` — `Tracking Engineer` — deps: INFRA-002, ARCH-006
+- [ ] **INFRA-006** — Configure Meta Business/Pixel access pattern — `standard` — `Tracking Engineer` — deps: ARCH-004
+- [ ] **INFRA-007** — Configure TikTok Business/Pixel access pattern — `standard` — `Tracking Engineer` — deps: ARCH-004
+- [ ] **INFRA-008** — Configure Google Ads/YouTube conversion linkage — `standard` — `Tracking Engineer` — deps: INFRA-001
+- [ ] **JOBS-010** — Implement subscription_renewed — `standard` — `Tracking Engineer` — deps: INFRA-012
+- [ ] **JOBS-011** — Implement subscription_cancelled — `standard` — `Tracking Engineer` — deps: INFRA-012
+
+**Total executable tasks:** 111
+**Core launch tasks:** 95
+**Post-launch optional tasks:** 16
